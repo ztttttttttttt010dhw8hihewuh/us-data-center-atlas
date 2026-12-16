@@ -6,8 +6,55 @@
 <meta name="description" content="Explore operating U.S. data centers and adopted local policies in two interactive maps.">
 <title>U.S. Data Center Atlas</title>
 <style>
-:root{color-scheme:light;--ink:#21332c;--muted:#51625a;--paper:#f7f7ee;--card:#fffef8;--map:#edf0e7;--land:#dce5d6;--border:#cbd5c8;--line:#cad6ca;--key:#175c47;--dot:#17654f;--push:#ca4a19;--ban:#a3364e;--moratorium:#ad5b25;--expired:#d8aa85;--zoning:#317b78;--focus:#175d90}
-:root[data-theme=dark]{color-scheme:dark;--ink:#e7eee2;--muted:#b5c5bb;--paper:#17241f;--card:#1e2e26;--map:#25362d;--land:#394a3f;--border:#496254;--line:#415548;--key:#92d9b3;--dot:#73caa3;--push:#fb8a58;--ban:#e4768f;--moratorium:#e5905d;--expired:#8e6a54;--zoning:#6dc0b6;--focus:#a4d3ff}
+:root {
+  color-scheme: light;
+  --ink: #16243a;
+  --muted: #475870;
+  --paper: #f4f6fa;
+  --card: #fff;
+  --map: #f0f4f8;
+  --land: #dbe2eb;
+  --border: #d4dde8;
+  --line: #c3cedd;
+  --state-outline: #f5f8fc;
+  --key: #204eaa;
+  --dot: #2256bf;
+  --push: #be4817;
+  --ban: #a82953;
+  --moratorium: #5144a3;
+  --expired: #d9d0f2;
+  --expired-ink: #645493;
+  --zoning: #0b7376;
+  --focus: #2159c7;
+  --header: #14243f;
+  --header-ink: #f6f8ff;
+  --header-muted: #c7d3e9;
+  --header-active: #28446d;
+  --header-border: #526a92;
+}
+:root[data-theme=dark] {
+  color-scheme: dark;
+  --ink: #edf2fb;
+  --muted: #b4c2d7;
+  --paper: #111b2c;
+  --card: #19263a;
+  --map: #182335;
+  --land: #323f53;
+  --border: #3a4a64;
+  --line: #4b5971;
+  --state-outline: #8694aa;
+  --key: #9abaff;
+  --dot: #7caaff;
+  --push: #ff9d66;
+  --ban: #f383a5;
+  --moratorium: #ab9af4;
+  --expired: #574974;
+  --expired-ink: #c9b9ff;
+  --zoning: #65c6c4;
+  --focus: #aec8ff;
+  --header: #0e1728;
+  --header-active: #263d66;
+}
 *{box-sizing:border-box}
 body{margin:0;background:var(--paper);color:var(--ink);font:1rem/1.55 system-ui,sans-serif}
 button,input,select{font:inherit;color:inherit}
@@ -19,13 +66,16 @@ a:hover{text-decoration-thickness:2px}
 [hidden]{display:none!important}
 .skip{position:absolute;left:.75rem;top:.5rem;transform:translateY(-140%);background:var(--card);padding:.6rem;z-index:10}
 .skip:focus{transform:none}
-.top{border-bottom:1px solid var(--border);background:var(--card)}
+.top{border-bottom:1px solid var(--header-border);background:var(--header);color:var(--header-ink)}
+.top a:focus-visible,.top button:focus-visible{outline-color:#bdd1ff}
 .top-inner{max-width:1320px;padding:.6rem clamp(1rem,3.8vw,3.5rem);margin:auto;display:flex;align-items:center;justify-content:space-between;gap:1.1rem}
-.brand{font:700 clamp(1.1rem,2vw,1.4rem)/1.2 Georgia,serif;text-decoration:none;white-space:nowrap}
+.brand{color:var(--header-ink);font:700 clamp(1.1rem,2vw,1.4rem)/1.2 Georgia,serif;text-decoration:none;white-space:nowrap}
 nav{display:flex;flex-wrap:wrap;gap:.35rem .55rem}
-nav a{padding:.45rem .65rem;border-radius:5px;color:var(--muted);text-decoration:none;font-size:.9rem}
-nav a[aria-current=page]{background:var(--map);color:var(--key);font-weight:700}
-.theme{font-size:.88rem;padding:.4rem .7rem;white-space:nowrap}
+nav a{padding:.45rem .65rem;border-radius:5px;color:var(--header-muted);text-decoration:none;font-size:.9rem}
+nav a:hover,nav a[aria-current=page]{background:var(--header-active);color:var(--header-ink)}
+nav a[aria-current=page]{font-weight:700}
+.theme{background:transparent;border-color:var(--header-border);font-size:.88rem;padding:.4rem .7rem;white-space:nowrap}
+.theme:hover{background:var(--header-active)}
 main{max-width:1320px;margin:auto;padding:0 clamp(1rem,3.8vw,3.5rem)}
 .intro{padding:clamp(1.8rem,4.7vw,3.8rem) 0 1.25rem}
 .eyebrow{margin:0 0 .55rem;color:var(--key);font-weight:750;letter-spacing:.12em;text-transform:uppercase;font-size:.8rem}
@@ -52,17 +102,20 @@ input[type=checkbox]{accent-color:var(--key)}
 .map{width:100%;height:auto;aspect-ratio:960/567;display:block;touch-action:pan-y}
 .map.zoomed{touch-action:none;cursor:grab}
 .map.dragging{cursor:grabbing}
-.land{fill:var(--land);stroke:var(--map);stroke-width:1.4;vector-effect:non-scaling-stroke;pointer-events:none}
+.land{fill:var(--land);stroke:var(--state-outline);stroke-width:1.25;vector-effect:non-scaling-stroke;pointer-events:none}
 .county{fill:var(--land);stroke:var(--line);stroke-width:.5;vector-effect:non-scaling-stroke}
-.state-outline{fill:none;stroke:var(--map);stroke-width:1.1;vector-effect:non-scaling-stroke;pointer-events:none}
+.state-outline{fill:none;stroke:var(--state-outline);stroke-width:.85;vector-effect:non-scaling-stroke;pointer-events:none}
 .county.record{cursor:pointer}
 .county.record:hover,.county.selected{stroke:var(--ink);stroke-width:1.4}
-.facility{fill:var(--dot);fill-opacity:.68;stroke:var(--card);stroke-width:.7;vector-effect:non-scaling-stroke;cursor:pointer}
+.facility{fill:var(--dot);fill-opacity:.85;stroke:var(--card);stroke-width:.65;vector-effect:non-scaling-stroke;cursor:pointer}
 .facility.push{fill:var(--push);fill-opacity:.95}
 .facility.uncertain{stroke:var(--ink);stroke-width:1.2;stroke-dasharray:2 1.6}
 .facility:hover,.facility.selected{fill-opacity:1;stroke:var(--ink);stroke-width:2}
 .ban{--swatch:var(--ban)}.moratorium{--swatch:var(--moratorium)}.expired{--swatch:var(--expired)}.zoning{--swatch:var(--zoning)}
-.county.ban,.county.moratorium,.county.expired,.county.zoning{fill:var(--swatch)}
+.county.ban,.county.moratorium,.county.zoning{fill:var(--swatch)}
+.county.expired{fill:url(#expired-moratorium);stroke:var(--expired-ink);stroke-width:.45}
+.expired-base{fill:var(--expired)}
+.expired-hatch{stroke:var(--expired-ink);stroke-width:.85}
 .zoom{display:flex;flex-direction:column;gap:4px;position:absolute;right:.55rem;bottom:.55rem}
 .zoom button{min-width:45px;min-height:36px;font-size:.82rem;padding:.25rem .45rem}
 .tip{position:absolute;pointer-events:none;background:var(--ink);color:var(--paper);border-radius:5px;padding:.35rem .55rem;font-size:.84rem;max-width:min(240px,78%);z-index:2}
@@ -81,6 +134,7 @@ input[type=checkbox]{accent-color:var(--key)}
 .dot{border-radius:50%}.dot.push{background:var(--push)}.dot.uncertain{border:1px dashed var(--ink);background:transparent}
 .guide-line{display:inline-block;width:1.2rem;border-top:2px solid currentColor}
 .swatch{background:var(--swatch);border-radius:2px}
+.swatch.expired{background:repeating-linear-gradient(135deg,var(--expired) 0 3px,var(--expired-ink) 3px 4px)}
 .sizes{display:inline-block;width:1.45rem;height:.8rem;position:relative}
 .sizes:before,.sizes:after{content:"";position:absolute;border-radius:50%;background:var(--dot);bottom:0}
 .sizes:before{width:.36rem;height:.36rem;left:0}.sizes:after{width:.75rem;height:.75rem;right:0}
@@ -100,7 +154,7 @@ tbody button{border:0;background:none;padding:0;text-decoration:underline;text-u
 .chart-body svg{width:100%;height:auto;display:block}
 .chart-body iframe{width:100%;height:430px;border:0;background:white}
 .chart-body text{font-family:system-ui,sans-serif;fill:var(--muted)}
-.chart-body .tree-label{fill:#fff;font-weight:650;pointer-events:none}
+.chart-body .tree-label{fill:var(--card);font-weight:700;pointer-events:none}
 .chart-links{display:flex;gap:1rem;flex-wrap:wrap;margin-top:auto;font-size:.88rem}
 .method-grid{display:grid;grid-template-columns:1fr 1fr;gap:1rem}
 .method-grid article,.workflow{padding:1.1rem clamp(1rem,3vw,1.5rem);background:var(--card);border-radius:9px;border:1px solid var(--border)}
@@ -557,6 +611,10 @@ function policiesPage() {
   let shown = data.policies;
   let listLimit = 20;
   mapControls(map);
+  const defs = svg("defs", {}, map);
+  const hatch = svg("pattern", {id:"expired-moratorium", width:5, height:5, patternUnits:"userSpaceOnUse", patternTransform:"rotate(45)"}, defs);
+  svg("rect", {width:5, height:5, class:"expired-base"}, hatch);
+  svg("path", {d:"M0 0V5", class:"expired-hatch"}, hatch);
   addStatePaths(map, "land");
   const countyLayer = svg("g", {}, map);
   for (const [fips, path] of Object.entries(data.boundary.counties)) {
@@ -731,7 +789,7 @@ function binaryLayout(items, x, y, width, height, addCell) {
 function makeTreemap() {
   const panel = $("treemap-chart");
   const figure = svg("svg", {viewBox:"0 0 540 290", role:"img", "aria-label":"Treemap of policy actions nested by state and type"}, panel);
-  const colors = ["#9e3852", "#a75321", "#28716f"];
+  const colors = ["var(--ban)", "var(--moratorium)", "var(--zoning)"];
   const groups = [...groupBy(data.treemap, (item) => item[0])].map(([name, rows]) => ({
     name, size:rows.reduce((sum,row) => sum + row[2],0),
     types:rows.map((row) => ({name:row[1],size:row[2]})).sort((a,b) => b.size-a.size)
