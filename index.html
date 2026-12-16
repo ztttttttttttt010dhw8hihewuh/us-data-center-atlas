@@ -77,27 +77,27 @@ nav a[aria-current=page]{font-weight:700}
 .theme{background:transparent;border-color:var(--header-border);font-size:.88rem;padding:.4rem .7rem;white-space:nowrap}
 .theme:hover{background:var(--header-active)}
 main{max-width:1320px;margin:auto;padding:0 clamp(1rem,3.8vw,3.5rem)}
-.intro{padding:clamp(1.8rem,4.7vw,3.8rem) 0 1.25rem}
+.intro{padding:clamp(1.15rem,2.9vw,2.45rem) 0 1rem}
 .eyebrow{margin:0 0 .55rem;color:var(--key);font-weight:750;letter-spacing:.12em;text-transform:uppercase;font-size:.8rem}
 h1,h2,h3{margin:0;line-height:1.14}
-h1{font:500 clamp(2.55rem,6vw,5.4rem)/.98 Georgia,'Times New Roman',serif;letter-spacing:-.055em}
+h1{font:500 clamp(2.4rem,5.2vw,4.5rem)/.98 Georgia,'Times New Roman',serif;letter-spacing:-.052em}
 h2{font:600 clamp(1.4rem,2.3vw,2rem)/1.15 Georgia,serif;letter-spacing:-.024em}
 h3{font-size:1rem}
-h1 + .lead{margin:1.05rem 0 .2rem;color:var(--muted);max-width:70ch;font-size:clamp(1rem,1.85vw,1.2rem)}
+h1 + .lead{margin:.7rem 0 .15rem;color:var(--muted);max-width:76ch;font-size:clamp(1rem,1.65vw,1.13rem)}
 .stats{display:grid;grid-template-columns:repeat(3,1fr);margin:0 0 1.1rem;border:1px solid var(--border);background:var(--card);border-radius:10px}
-.stats div{padding:.75rem clamp(.6rem,2.3vw,1.6rem);min-width:0}
+.stats div{padding:.65rem clamp(.6rem,2.3vw,1.6rem);min-width:0}
 .stats div + div{border-left:1px solid var(--border)}
 .stats dt{color:var(--muted);font-size:.87rem}
 .stats dd{margin:0;color:var(--key);font:600 clamp(1.4rem,3.7vw,2.75rem)/1.1 Georgia,serif;font-variant-numeric:tabular-nums}
 .visual,.chart{background:var(--card);border:1px solid var(--border);border-radius:11px;overflow:hidden}
-.visual-head{padding:1rem;display:flex;align-items:center;justify-content:space-between;gap:1rem;flex-wrap:wrap}
+.visual-head{padding:.85rem 1rem .65rem;display:flex;align-items:center;justify-content:space-between;gap:.8rem;flex-wrap:wrap}
 .visual-head p,.chart p{margin:.25rem 0 0;color:var(--muted)}
 .controls{display:flex;align-items:flex-end;gap:.65rem;flex-wrap:wrap}
 .controls label{display:grid;gap:.15rem;font-size:.86rem}
 .controls select,.controls input[type=search]{padding:.45rem .55rem;max-width:100%;min-height:39px}
 .controls .check{display:flex;align-items:center;min-height:39px;gap:.35rem}
 input[type=checkbox]{accent-color:var(--key)}
-.map-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(225px,26%);border-block:1px solid var(--border)}
+.map-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(225px,26%);border-top:1px solid var(--border)}
 .map-wrap{position:relative;background:var(--map);min-width:0}
 .map{width:100%;height:auto;aspect-ratio:960/567;display:block;touch-action:pan-y}
 .map.zoomed{touch-action:none;cursor:grab}
@@ -128,13 +128,14 @@ input[type=checkbox]{accent-color:var(--key)}
 .detail button{display:block;text-align:left;width:100%;padding:.45rem .5rem;margin:.35rem 0}
 .record-card{padding:.65rem 0;border-top:1px solid var(--border)}
 .record-card h3{line-height:1.35}
-.legend{padding:.6rem 1rem;display:flex;gap:.45rem 1rem;flex-wrap:wrap;font-size:.84rem;color:var(--muted)}
+.legend{padding:.35rem 1rem .7rem;display:flex;gap:.35rem .95rem;flex-wrap:wrap;font-size:.84rem;color:var(--muted)}
 .legend span{display:flex;align-items:center;gap:.35rem}
 .dot,.swatch{width:.75rem;height:.75rem;display:inline-block;background:var(--dot);flex:none}
 .dot{border-radius:50%}.dot.push{background:var(--push)}.dot.uncertain{border:1px dashed var(--ink);background:transparent}
 .guide-line{display:inline-block;width:1.2rem;border-top:2px solid currentColor}
 .swatch{background:var(--swatch);border-radius:2px}
 .swatch.expired{background:repeating-linear-gradient(135deg,var(--expired) 0 3px,var(--expired-ink) 3px 4px)}
+.swatch.no-record{background:var(--land);border:1px solid var(--line)}
 .sizes{display:inline-block;width:1.45rem;height:.8rem;position:relative}
 .sizes:before,.sizes:after{content:"";position:absolute;border-radius:50%;background:var(--dot);bottom:0}
 .sizes:before{width:.36rem;height:.36rem;left:0}.sizes:after{width:.75rem;height:.75rem;right:0}
@@ -184,19 +185,24 @@ tbody button{border:0;background:none;padding:0;text-decoration:underline;text-u
 <main id="main">
 <section id="operating" class="page" aria-labelledby="operating-title">
   <div class="intro">
-    <p class="eyebrow">Infrastructure</p>
     <h1 id="operating-title">Operating data centers</h1>
     <p id="operating-lead" class="lead">Explore the facilities FracTracker Alliance identifies as operating across the United States.</p>
   </div>
   <dl id="facility-stats" class="stats" aria-live="polite"></dl>
   <div class="visual">
     <div class="visual-head">
-      <div><h2>Where facilities operate</h2><p>Choose a dot to see the facility’s details and sources.</p></div>
+      <div><h2>Facility map</h2><p>Select a dot for facility details and sources.</p></div>
       <div class="controls">
         <label>State<select id="facility-state" aria-label="Filter facilities by state"></select></label>
         <label class="search">Facility or operator<input id="facility-query" type="search" placeholder="Search the tracker"></label>
         <label class="check"><input type="checkbox" id="facility-push"> Reported pushback</label>
       </div>
+    </div>
+    <div class="legend" aria-label="Facility map legend">
+      <span><i class="dot"></i> Operating record</span>
+      <span><i class="dot push"></i> Reported pushback</span>
+      <span><i class="dot uncertain"></i> Approximate location</span>
+      <span><i class="sizes"></i> Size class</span>
     </div>
     <div class="map-grid">
       <div class="map-wrap">
@@ -206,36 +212,30 @@ tbody button{border:0;background:none;padding:0;text-decoration:underline;text-u
       </div>
       <aside id="facility-detail" class="detail" aria-label="Facility details" aria-live="polite"></aside>
     </div>
-    <div class="legend">
-      <span><i class="dot"></i> Operating record</span>
-      <span><i class="dot push"></i> Reported pushback</span>
-      <span><i class="dot uncertain"></i> Location confidence below high</span>
-      <span><i class="sizes"></i> Dot size follows the tracker’s size class</span>
-    </div>
   </div>
   <div class="block">
     <h2>Operating records by state</h2>
-    <p class="note">Reported MW sums only single capacity figures. Facilities with ranges or missing values remain in the facility count. The capacity sum covers the facilities that report a single number.</p>
+    <p class="note" id="facility-coverage"></p>
     <div class="table-wrap"><table id="facility-table"><thead><tr><th scope="col">State</th><th scope="col">Facilities</th><th scope="col">Hyperscale or mega</th><th scope="col">With a single MW figure</th><th scope="col">Reported MW</th></tr></thead><tbody></tbody></table></div>
   </div>
   <footer class="source"><p>Source <a href="https://www.fractracker.org/data-centers/">FracTracker Alliance</a> · <a href="https://docs.google.com/spreadsheets/d/1JJ6kcVo-NjlAYtznwHOki2DVl4WWV6lhy-eXhFCdKKU/edit?gid=386766486#gid=386766486">Public data sheet</a>. The operating inventory is incomplete.</p><p class="facility-dates"></p></footer>
 </section>
 <section id="restrictions" class="page" aria-labelledby="restriction-title" hidden>
   <div class="intro">
-    <p class="eyebrow">Local policy</p>
     <h1 id="restriction-title">Local restrictions</h1>
-    <p id="restrictions-lead" class="lead">Explore where cities, towns and counties have adopted data center bans, moratoria, or siting rules.</p>
+    <p class="lead">Cities, towns and counties use bans, temporary pauses and siting rules to govern data center development.</p>
   </div>
   <dl id="policy-stats" class="stats" aria-live="polite"></dl>
   <div class="visual">
     <div class="visual-head">
-      <div><h2>Where restrictions passed</h2><p>Choose a highlighted county to read the actions recorded there.</p></div>
+      <div><h2>County map</h2><p>Select a shaded county for local actions and sources.</p></div>
       <div class="controls">
         <label>State<select id="policy-state" aria-label="Filter policies by state"></select></label>
         <label>Policy type<select id="policy-type"><option value="">All types</option><option>Ban</option><option>Moratorium</option><option>Zoning &amp; siting rules</option></select></label>
         <label class="check"><input type="checkbox" id="hide-expired"> Hide expired moratoria</label>
       </div>
     </div>
+    <div class="legend" aria-label="County map legend"><span><i class="swatch ban"></i> Ban</span><span><i class="swatch moratorium"></i> Moratorium</span><span><i class="swatch expired"></i> Expired moratorium</span><span><i class="swatch zoning"></i> Zoning and siting</span><span><i class="swatch no-record"></i> No matching record</span></div>
     <div class="map-grid">
       <div class="map-wrap">
         <svg class="map" id="policy-map" viewBox="0 0 960 567" aria-label="County map of adopted local data center restrictions"></svg>
@@ -244,24 +244,23 @@ tbody button{border:0;background:none;padding:0;text-decoration:underline;text-u
       </div>
       <aside id="policy-detail" class="detail" aria-label="Policy details" aria-live="polite"></aside>
     </div>
-    <div class="legend"><span><i class="swatch ban"></i> Ban</span><span><i class="swatch moratorium"></i> Moratorium</span><span><i class="swatch expired"></i> Expired moratorium</span><span><i class="swatch zoning"></i> Zoning and siting</span></div>
   </div>
   <p class="note map-note">The map shows the strongest visible action in each county. The order is ban, moratorium, then zoning. Town and city actions appear in their host counties. A highlighted county can contain several actions or a rule that applies only to part of the county.</p>
   <div class="block charts">
     <article class="chart">
-      <div><h2>Local actions adopted by year</h2><p id="trend-caption" class="note"></p></div>
+      <div><h2>Moratoria account for most of the 2026 rise</h2><p id="trend-caption" class="note"></p></div>
       <div id="trend-chart" class="chart-body"></div>
       <div class="chart-links"><a id="dw-link" hidden>Open in Datawrapper</a><a id="trend-data">Download chart data</a></div>
     </article>
     <article class="chart">
-      <div><h2>Local actions by state and type</h2><p class="note">Each state’s area shows its share of recorded actions. Within each state, tiles show the breakdown by policy type.</p></div>
+      <div><h2>Moratoria account for 78% of local actions</h2><p class="note">Tile area shows the number of actions. States are nested within each policy type.</p></div>
       <div id="treemap-chart" class="chart-body"></div>
       <div class="chart-links"><a id="fl-link" hidden>Open in Flourish</a><a id="treemap-data">Download chart data</a></div>
     </article>
   </div>
   <div class="block">
     <h2>Adopted actions by state</h2>
-    <p class="note">The table applies the map filters. The two charts summarize the full policy snapshot.</p>
+    <p class="note">The table follows map filters. Both charts use the full snapshot, with undated actions omitted from the line chart.</p>
     <div class="table-wrap"><table id="policy-table"><thead><tr><th scope="col">State</th><th scope="col">Actions</th><th scope="col">Bans</th><th scope="col">Moratoria</th><th scope="col">Zoning and siting</th></tr></thead><tbody></tbody></table></div>
   </div>
   <footer class="source"><p>Source <a href="https://www.datacenterpolicy.com/database">The Data Center Policy Database</a>, Bridges, Gould, Coelho Herrera, Scoresone and Hauger (2026). <a href="https://doi.org/10.17613/PVSTG-4A775">Dataset DOI</a>.</p><p class="policy-dates"></p></footer>
@@ -522,8 +521,9 @@ function facilitiesPage() {
   fillStates(state, facilities.map((f) => stateNames.get(f.state)));
   const mega = (facility) => facility.size === "Hyperscale" || facility.size === "Mega campus";
   const sourceStats = [...groupBy(facilities, (f) => stateNames.get(f.state)).entries()].map(([name, list]) => [name, list.length]).sort((a, b) => b[1] - a[1]);
-  const [leading, leadingCount] = sourceStats[0];
-  $("operating-lead").textContent = leading + " accounts for " + fmt(leadingCount) + " of the " + fmt(facilities.length) + " operating records in FracTracker Alliance’s inventory.";
+  const [[leading, leadingCount], [runnerUp, runnerUpCount]] = sourceStats;
+  $("operating-lead").textContent = "FracTracker lists " + fmt(leadingCount) + " operating facilities in " + leading
+    + " and " + fmt(runnerUpCount) + " in " + runnerUp + ", the next highest state in its inventory.";
 
   function list() {
     detail.replaceChildren();
@@ -581,6 +581,9 @@ function facilitiesPage() {
     marks.replaceChildren(fragment);
     const groups = groupBy(shown, (f) => stateNames.get(f.state));
     stats("facility-stats", [["Operating records", shown.length], ["States represented", groups.size], ["Hyperscale or mega", shown.filter(mega).length]]);
+    const reporting = shown.filter((f) => f.mw !== null).length;
+    $("facility-coverage").textContent = fmt(reporting) + " of " + fmt(shown.length)
+      + " facilities in this view report a single capacity value. Reported MW sums those values only.";
     const table = [...groups].map(([name, list]) => {
       const withMw = list.filter((f) => f.mw !== null);
       return [name, list.length, list.filter(mega).length, withMw.length, withMw.length ? withMw.reduce((sum, f) => sum + f.mw, 0) : null];
@@ -722,8 +725,11 @@ function setChartLink(id, url, embedUrl, title, height) {
   anchor.hidden = false;
   const interactive = document.createElement("details");
   interactive.className = "chart-interactive";
-  html("summary", "View the published interactive chart", interactive);
+  const summary = html("summary", "Show interactive chart", interactive);
+  const preview = anchor.closest(".chart").querySelector(".chart-body");
   interactive.addEventListener("toggle", () => {
+    preview.hidden = interactive.open;
+    summary.textContent = interactive.open ? "Show chart preview" : "Show interactive chart";
     if (!interactive.open || interactive.querySelector("iframe")) return;
     const frame = html("iframe", undefined, interactive);
     frame.title = title;
@@ -737,7 +743,8 @@ function makeTrend() {
   const panel = $("trend-chart");
   const values = data.trend;
   const last = values.at(-1);
-  $("trend-caption").textContent = fmt(last[4]) + " dated actions in " + last[0] + ", including " + fmt(last[2]) + " moratoria. " + last[0] + " is partial. One policy has no recorded adoption date.";
+  const previous = values.at(-2);
+  $("trend-caption").textContent = "Recorded actions rose from " + fmt(previous[4]) + " in " + previous[0] + " to " + fmt(last[4]) + " in partial " + last[0] + ".";
   const figure = svg("svg", {viewBox:"0 0 540 290", role:"img", "aria-label":"Line chart of dated actions by year and type"}, panel);
   const maximum = Math.ceil(Math.max(...values.map((r) => r[4])) / 100) * 100;
   const colors = ["var(--ban)", "var(--moratorium)", "var(--zoning)", "var(--ink)"];
@@ -748,9 +755,12 @@ function makeTrend() {
     svg("line", {x1:42,x2:506,y1:y(value),y2:y(value),stroke:"var(--line)"}, figure);
     svg("text", {x:35,y:y(value)+4,"text-anchor":"end","font-size":12}, figure).textContent = value;
   }
-  for (let i = 0; i < values.length; i++) svg("text", {x:x(i),y:258,"text-anchor":"middle","font-size":12}, figure).textContent = values[i][0];
+  for (let i = 0; i < values.length; i++) svg("text", {x:x(i),y:258,"text-anchor":"middle","font-size":12}, figure).textContent = values[i][0] + (i === values.length - 1 ? "*" : "");
   for (const series of [3, 2, 1, 0]) {
-    svg("polyline", {points:values.map((r,i) => x(i)+","+y(r[series+1])).join(" "),fill:"none",stroke:colors[series],"stroke-width":series === 3 ? 3 : 2}, figure);
+    const points = values.map((r,i) => x(i)+","+y(r[series+1]));
+    const line = {fill:"none",stroke:colors[series],"stroke-width":series === 3 ? 3 : 2};
+    svg("polyline", {...line, points:points.slice(0, -1).join(" ")}, figure);
+    svg("polyline", {...line, points:points.slice(-2).join(" "), "stroke-dasharray":"5 3"}, figure);
     for (let i = 0; i < values.length; i++) {
       const row = values[i];
       const dot = svg("circle", {cx:x(i),cy:y(row[series+1]),r:3,fill:colors[series]}, figure);
@@ -760,8 +770,9 @@ function makeTrend() {
     svg("line", {x1:legendX,x2:legendX+14,y1:278,y2:278,stroke:colors[series],"stroke-width":3}, figure);
     svg("text", {x:legendX+19,y:282,"font-size":12}, figure).textContent = displayTypes[series] || "Total";
   }
+  html("p", "* 2026 is partial. One action with no recorded adoption date is omitted.", panel).className = "note";
   downloadCsv("trend-data", "local_actions_datawrapper.csv", [["Year", ...displayTypes, "Total"], ...values]);
-  setChartLink("dw-link", links.datawrapper, "https://datawrapper.dwcdn.net/XA5Gu/1/", "Datawrapper line chart", "504");
+  setChartLink("dw-link", links.datawrapper, "https://datawrapper.dwcdn.net/XA5Gu/2/", "Datawrapper line chart", "540");
 }
 
 function binaryLayout(items, x, y, width, height, addCell) {
@@ -788,18 +799,18 @@ function binaryLayout(items, x, y, width, height, addCell) {
 
 function makeTreemap() {
   const panel = $("treemap-chart");
-  const figure = svg("svg", {viewBox:"0 0 540 290", role:"img", "aria-label":"Treemap of policy actions nested by state and type"}, panel);
+  const figure = svg("svg", {viewBox:"0 0 540 290", role:"img", "aria-label":"Treemap of local actions grouped by policy type, then by state"}, panel);
   const colors = ["var(--ban)", "var(--moratorium)", "var(--zoning)"];
-  const groups = [...groupBy(data.treemap, (item) => item[0])].map(([name, rows]) => ({
+  const groups = [...groupBy(data.treemap, (item) => item[1])].map(([name, rows]) => ({
     name, size:rows.reduce((sum,row) => sum + row[2],0),
-    types:rows.map((row) => ({name:row[1],size:row[2]})).sort((a,b) => b.size-a.size)
+    states:rows.map((row) => ({name:row[0],size:row[2]})).sort((a,b) => b.size-a.size)
   })).sort((a,b) => b.size-a.size);
   binaryLayout(groups, 0, 0, 540, 257, (group, x, y, w, h) => {
-    binaryLayout(group.types, x+1, y+1, Math.max(0,w-2), Math.max(0,h-2), (item, tx, ty, tw, th) => {
-      const tile = svg("rect", {x:tx,y:ty,width:tw,height:th,fill:colors[categories.indexOf(item.name)],stroke:"var(--card)","stroke-width":.65}, figure);
-      svg("title", {}, tile).textContent = group.name + " · " + item.name + " · " + item.size;
+    binaryLayout(group.states, x+1, y+1, Math.max(0,w-2), Math.max(0,h-2), (item, tx, ty, tw, th) => {
+      const tile = svg("rect", {x:tx,y:ty,width:tw,height:th,fill:colors[categories.indexOf(group.name)],stroke:"var(--card)","stroke-width":.75}, figure);
+      svg("title", {}, tile).textContent = item.name + " · " + group.name + " · " + item.size;
+      if (tw >= 25 && th >= 19) svg("text", {x:tx+4,y:ty+13,"font-size":12,class:"tree-label"}, figure).textContent = stateCodes.get(item.name);
     });
-    if (w >= 23 && h >= 17) svg("text", {x:x+4,y:y+13,"font-size":Math.min(14,w/2.4),class:"tree-label"}, figure).textContent = stateCodes.get(group.name);
   });
   for (let index = 0; index < displayTypes.length; index++) {
     const x = [3,104,230][index];
