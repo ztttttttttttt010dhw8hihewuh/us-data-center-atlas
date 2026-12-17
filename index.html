@@ -25,6 +25,9 @@
   --expired: #d9d0f2;
   --expired-ink: #645493;
   --zoning: #0b7376;
+  --trend-total: #56657a;
+  --trend-ban: #af7489;
+  --trend-zoning: #66928f;
   --focus: #2159c7;
   --header: #14243f;
   --header-ink: #f6f8ff;
@@ -51,6 +54,9 @@
   --expired: #574974;
   --expired-ink: #c9b9ff;
   --zoning: #65c6c4;
+  --trend-total: #a9b7ce;
+  --trend-ban: #b77d95;
+  --trend-zoning: #78a5a4;
   --focus: #aec8ff;
   --header: #0e1728;
   --header-active: #263d66;
@@ -156,6 +162,7 @@ tbody button{border:0;background:none;padding:0;text-decoration:underline;text-u
 .chart-body iframe{width:100%;height:430px;border:0;background:white}
 .chart-body text{font-family:system-ui,sans-serif;fill:var(--muted)}
 .chart-body .tree-label{fill:var(--card);font-weight:700;pointer-events:none}
+.chart-body .trend-point-label{fill:var(--moratorium);font-size:1rem;font-weight:750;paint-order:stroke;stroke:var(--card);stroke-width:4;stroke-linejoin:round}
 .chart-links{display:flex;gap:1rem;flex-wrap:wrap;margin-top:auto;font-size:.88rem}
 .method-grid{display:grid;grid-template-columns:1fr 1fr;gap:1rem}
 .method-grid article,.workflow{padding:1.1rem clamp(1rem,3vw,1.5rem);background:var(--card);border-radius:9px;border:1px solid var(--border)}
@@ -248,12 +255,12 @@ tbody button{border:0;background:none;padding:0;text-decoration:underline;text-u
   <p class="note map-note">The map shows the strongest visible action in each county. The order is ban, moratorium, then zoning. Town and city actions appear in their host counties. A highlighted county can contain several actions or a rule that applies only to part of the county.</p>
   <div class="block charts">
     <article class="chart">
-      <div><h2>Moratoria account for most of the 2026 rise</h2><p id="trend-caption" class="note"></p></div>
+      <div><h2>Recorded moratoria rose from 28 to 336</h2><p id="trend-caption" class="note"></p></div>
       <div id="trend-chart" class="chart-body"></div>
       <div class="chart-links"><a id="dw-link" hidden>Open in Datawrapper</a><a id="trend-data">Download chart data</a></div>
     </article>
     <article class="chart">
-      <div><h2>Moratoria account for 78% of local actions</h2><p class="note">Tile area shows the number of actions. States are nested within each policy type.</p></div>
+      <div><h2>Wisconsin and Virginia adopted different kinds of rules</h2><p class="note">28 of Wisconsin’s 29 recorded actions were moratoria. In Virginia, 24 of 27 were zoning and siting rules.</p></div>
       <div id="treemap-chart" class="chart-body"></div>
       <div class="chart-links"><a id="fl-link" hidden>Open in Flourish</a><a id="treemap-data">Download chart data</a></div>
     </article>
@@ -744,10 +751,10 @@ function makeTrend() {
   const values = data.trend;
   const last = values.at(-1);
   const previous = values.at(-2);
-  $("trend-caption").textContent = "Recorded actions rose from " + fmt(previous[4]) + " in " + previous[0] + " to " + fmt(last[4]) + " in partial " + last[0] + ".";
-  const figure = svg("svg", {viewBox:"0 0 540 290", role:"img", "aria-label":"Line chart of dated actions by year and type"}, panel);
+  $("trend-caption").textContent = "The database lists " + fmt(previous[4]) + " adopted actions in " + previous[0] + " and " + fmt(last[4]) + " in partial " + last[0] + ".";
+  const figure = svg("svg", {viewBox:"0 0 540 296", role:"img", "aria-label":"Recorded moratoria increased from 28 in 2025 to 336 in partial 2026. Additional lines show bans, siting rules and total actions."}, panel);
   const maximum = Math.ceil(Math.max(...values.map((r) => r[4])) / 100) * 100;
-  const colors = ["var(--ban)", "var(--moratorium)", "var(--zoning)", "var(--ink)"];
+  const colors = ["var(--trend-ban)", "var(--moratorium)", "var(--trend-zoning)", "var(--trend-total)"];
   const x = (i) => 42 + i * 464 / (values.length - 1);
   const y = (n) => 237 - n * 208 / maximum;
   for (let step = 0; step <= 4; step++) {
@@ -756,23 +763,24 @@ function makeTrend() {
     svg("text", {x:35,y:y(value)+4,"text-anchor":"end","font-size":12}, figure).textContent = value;
   }
   for (let i = 0; i < values.length; i++) svg("text", {x:x(i),y:258,"text-anchor":"middle","font-size":12}, figure).textContent = values[i][0] + (i === values.length - 1 ? "*" : "");
-  for (const series of [3, 2, 1, 0]) {
+  for (const series of [0, 2, 3, 1]) {
     const points = values.map((r,i) => x(i)+","+y(r[series+1]));
-    const line = {fill:"none",stroke:colors[series],"stroke-width":series === 3 ? 3 : 2};
-    svg("polyline", {...line, points:points.slice(0, -1).join(" ")}, figure);
-    svg("polyline", {...line, points:points.slice(-2).join(" "), "stroke-dasharray":"5 3"}, figure);
+    svg("polyline", {points:points.join(" "),fill:"none",stroke:colors[series],"stroke-width":series === 1 ? 4 : 1.6}, figure);
     for (let i = 0; i < values.length; i++) {
       const row = values[i];
-      const dot = svg("circle", {cx:x(i),cy:y(row[series+1]),r:3,fill:colors[series]}, figure);
+      const dot = svg("circle", {cx:x(i),cy:y(row[series+1]),r:series === 1 && i >= values.length - 2 ? 4.5 : 2.5,fill:colors[series]}, figure);
       svg("title", {}, dot).textContent = row[0] + " · " + (displayTypes[series] || "Total") + " · " + row[series+1];
     }
-    const legendX = [43,136,239,413][series];
+    const legendX = [243,43,335,142][series];
     svg("line", {x1:legendX,x2:legendX+14,y1:278,y2:278,stroke:colors[series],"stroke-width":3}, figure);
     svg("text", {x:legendX+19,y:282,"font-size":12}, figure).textContent = displayTypes[series] || "Total";
   }
+  for (const i of [values.length - 2, values.length - 1]) {
+    svg("text", {x:x(i)-9,y:y(values[i][2])-10,"text-anchor":"end",class:"trend-point-label"}, figure).textContent = values[i][2];
+  }
   html("p", "* 2026 is partial. One action with no recorded adoption date is omitted.", panel).className = "note";
   downloadCsv("trend-data", "local_actions_datawrapper.csv", [["Year", ...displayTypes, "Total"], ...values]);
-  setChartLink("dw-link", links.datawrapper, "https://datawrapper.dwcdn.net/XA5Gu/2/", "Datawrapper line chart", "540");
+  setChartLink("dw-link", links.datawrapper, "https://datawrapper.dwcdn.net/XA5Gu/3/", "Datawrapper line chart", "520");
 }
 
 function binaryLayout(items, x, y, width, height, addCell) {
@@ -799,19 +807,26 @@ function binaryLayout(items, x, y, width, height, addCell) {
 
 function makeTreemap() {
   const panel = $("treemap-chart");
-  const figure = svg("svg", {viewBox:"0 0 540 290", role:"img", "aria-label":"Treemap of local actions grouped by policy type, then by state"}, panel);
+  const figure = svg("svg", {viewBox:"0 0 540 290", role:"img", "aria-label":"Treemap of local actions grouped by state, then by policy type"}, panel);
   const colors = ["var(--ban)", "var(--moratorium)", "var(--zoning)"];
-  const groups = [...groupBy(data.treemap, (item) => item[1])].map(([name, rows]) => ({
+  const groups = [...groupBy(data.treemap, (item) => item[0])].map(([name, rows]) => ({
     name, size:rows.reduce((sum,row) => sum + row[2],0),
-    states:rows.map((row) => ({name:row[0],size:row[2]})).sort((a,b) => b.size-a.size)
+    actions:rows.map((row) => ({name:row[1],size:row[2]})).sort((a,b) => b.size-a.size)
   })).sort((a,b) => b.size-a.size);
+  const highlights = [];
   binaryLayout(groups, 0, 0, 540, 257, (group, x, y, w, h) => {
-    binaryLayout(group.states, x+1, y+1, Math.max(0,w-2), Math.max(0,h-2), (item, tx, ty, tw, th) => {
-      const tile = svg("rect", {x:tx,y:ty,width:tw,height:th,fill:colors[categories.indexOf(group.name)],stroke:"var(--card)","stroke-width":.75}, figure);
-      svg("title", {}, tile).textContent = item.name + " · " + group.name + " · " + item.size;
-      if (tw >= 25 && th >= 19) svg("text", {x:tx+4,y:ty+13,"font-size":12,class:"tree-label"}, figure).textContent = stateCodes.get(item.name);
+    binaryLayout(group.actions, x+1, y+1, Math.max(0,w-2), Math.max(0,h-2), (item, tx, ty, tw, th) => {
+      const tile = svg("rect", {x:tx,y:ty,width:tw,height:th,fill:colors[categories.indexOf(item.name)],stroke:"var(--card)","stroke-width":.75}, figure);
+      svg("title", {}, tile).textContent = group.name + " · " + item.name + " · " + item.size;
     });
+    if (w >= 25 && h >= 19) {
+      const focus = group.name === "Wisconsin" || group.name === "Virginia";
+      svg("text", {x:x+5,y:y+14,"font-size":12,class:"tree-label"}, figure).textContent = stateCodes.get(group.name) + (focus ? " · " + group.size : "");
+      if (focus) highlights.push({x:x+1,y:y+1,width:w-2,height:h-2});
+    }
   });
+  for (const box of highlights) svg("rect", {...box,fill:"none",stroke:"var(--ink)","stroke-width":2,"pointer-events":"none"}, figure);
+  html("p", "Tile area represents recorded actions. State blocks are divided by policy type.", panel).className = "note";
   for (let index = 0; index < displayTypes.length; index++) {
     const x = [3,104,230][index];
     svg("rect", {x,y:271,width:11,height:11,fill:colors[index]}, figure);
